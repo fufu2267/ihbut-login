@@ -1,0 +1,69 @@
+{
+  "service": {
+    "default": {
+      "serviceName": "default",
+      "serviceShowName": "校园网",
+      "serviceDefault": "true",
+      "aceNotShow": "false",
+      "operatorDefault": "",
+      "domainName": "false"
+    },
+    "DX": {
+      "serviceName": "DX",
+      "serviceShowName": "电信",
+      "serviceDefault": "false",
+      "aceNotShow": "false",
+      "operatorDefault": "",
+      "domainName": "true"
+    },
+    "LT": {
+      "serviceName": "LT",
+      "serviceShowName": "联通",
+      "serviceDefault": "false",
+      "aceNotShow": "false",
+      "operatorDefault": "",
+      "domainName": "true"
+    },
+    "YD": {
+      "serviceName": "YD",
+      "serviceShowName": "移动",
+      "serviceDefault": "false",
+      "aceNotShow": "false",
+      "operatorDefault": "",
+      "domainName": "true"
+    }
+  },
+  "portalUrl": "",
+  "selfUrl": "",
+  "systemNotice": "",
+  "announcement": "<p>如需自助修改密码，请登录-<a href=\"https://172.16.54.17:8443/selfservice/\">校园网自助服务平台</a></p><p>温馨提示：默认初始登录密码为身份证后8位，请及时修改并妥善保管个人密码。<br /></p>",
+  "userNotice": "",
+  "isNoShowAuthor": "false",
+  "isCheckMobileRegister": "false",
+  "isCheckRegisterNoShow": "false",
+  "isForgetPassword": "false",
+  "isFaq": "false",
+  "successPage": "",
+  "privacyStatement": "false",
+  "privacyStatementContent": "",
+  "xiaoruiHelpUrl": "",
+  "pcClient": "false",
+  "pcClientUrl": "",
+  "phoneClient": "false",
+  "isAutoLogin": "false",
+  "validCodeUrl": "",
+  "loginText": "发现校园网的\"无线\"精彩",
+  "customLink": "false",
+  "customLinkName": "",
+  "customLinkUrl": "",
+  "prefixName": "false",
+  "prefixNamePage": "",
+  "prefixValue": "",
+  "errorMessages": "未绑定服务对应的运营商",
+  "passwordEncrypt": "true",
+  "publicKeyExponent": "10001",
+  "publicKeyModulus": "94dd2a8675fb779e6b9f7103698634cd400f27a154afa67af6166a43fc26417222a79506d34cacc7641946abda1785b7acf9910ad6a0978c91ec84d40b71d2891379af19ffb333e7517e390bd26ac312fe940c340466b4a5d4af1d65c3b5944078f96a1a51a5a53e4bc302818b7c9f63c4a1b07bd7d874cef1c3d4b2f5eb7871",
+  "isCheckSmsAuth": "false",
+  "isToCasPage": "false",
+  "checkSourceIdClient": null
+}
