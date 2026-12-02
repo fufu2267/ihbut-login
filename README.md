@@ -1,5 +1,10 @@
 # iHBUT Login
 
+[![CI](https://github.com/fufu2267/ihbut-login/actions/workflows/ci.yml/badge.svg)](https://github.com/fufu2267/ihbut-login/actions/workflows/ci.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey.svg)](#系统要求)
+[![Release](https://img.shields.io/github/v/release/fufu2267/ihbut-login)](https://github.com/fufu2267/ihbut-login/releases)
+
 湖北工业大学校园网（深澜 Srun / ePortal）自动认证客户端。Windows 桌面程序，开机自动登录；认证进程成功后退出，发现新版时另由通知进程等待用户操作。
 
 ![界面截图](docs/images/screenshot-main.png)
@@ -84,8 +89,8 @@ https://ihbut-update.pages.dev/version.json
 
 ```json
 {
-  "version": "0.8.52",
-  "url": "https://你的地址/ihbut-login-0.8.52-x64-setup.msi",
+  "version": "1.0.0",
+  "url": "https://你的地址/ihbut-login-1.0.0-x64-setup.msi",
   "notes": "这一版改了什么",
   "sha256": "安装包的 SHA-256（必填，64 位十六进制）"
 }

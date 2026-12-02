@@ -1,0 +1,87 @@
+name: 缺陷报告
+description: 登录失败、界面异常、自动更新出错等问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。校园网认证问题大多能从日志里直接看出原因，请尽量填全下面的内容。
+
+        > 提交前请把日志里的**学号、内网 IP、网卡 MAC** 遮掉——这些是个人信息，贴到公开 Issue 里就收不回来了。
+
+  - type: input
+    id: version
+    attributes:
+      label: 程序版本
+      description: 标题栏版本号，或「关于」里显示的版本
+      placeholder: 例如 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: 系统环境
+      description: Windows 版本 + 是 Wi-Fi 还是网线
+      placeholder: 例如 Windows 11 23H2，Wi-Fi 连接 iHBUT
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步
+      description: 界面上「运行记录」的阶段标签
+      options:
+        - START（启动 / 自动登录没被拉起）
+        - PROBE（探测门户，提示认证页不可达）
+        - LOGIN（提交认证，账号密码或运营商问题）
+        - VERIFY（登录后复核，状态显示不正确）
+        - WIFI（Wi-Fi 巡查 / 自动连接）
+        - UPDATE（检查或安装更新）
+        - 界面 / 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象描述
+      description: 期望发生什么，实际发生了什么。能稳定复现的话说明触发步骤
+      placeholder: |
+        例如：开机后没有自动登录，需要手动点「登录」才行。手动点能成功。
+        已确认「开机自动登录」开关是打开的。
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段
+      description: 界面右侧「运行记录」→ 右上角「复制」，粘贴到这里。已脱敏的部分请保留原样
+      render: text
+      placeholder: |
+        [2026-12-02 08:12:03.441] [START  ] 自动登录模式，参数=[]
+        [2026-12-02 08:12:03.812] [PROBE  ] 探测门户 ...
+    validations:
+      required: true
+
+  - type: input
+    id: school
+    attributes:
+      label: 学校与门户地址（非湖北工业大学必填）
+      description: 不同学校的 Srun / ePortal 版本字段不一致，这一项决定了能否复现
+      placeholder: 例如 XX 大学，门户 http://10.0.0.1/eportal/index.jsp
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 日志里的学号、内网 IP、MAC 已经遮掉
+          required: true
+        - label: 已确认密码正确、运营商选项与账号后缀一致
+          required: true
+        - label: 已搜索过现有 Issue，没有重复
+          required: true
