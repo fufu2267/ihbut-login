@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
   "url": "https://ihbut-update.pages.dev/ihbut-login-1.0.0-x64-setup.msi",
-  "notes": "1.0 正式版：整合 0.8.52 的稳定性修复（在线节流、设置锁、卸载清自启）\n日志界面保持简洁/丰富切换；更新安装流程与 0.8.52 一致",
+  "notes": "首个正式版：开机自动登录、Wi-Fi 巡查、一键更新\n密码以 Windows DPAPI 加密，不离开本机；日志可按阶段查看",
   "sha256": "600a3ad2b47098eea7e3d036ad88c870bb4036783c1d6e13a0c84341a8bbff4d"
 }
