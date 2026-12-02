@@ -26,6 +26,9 @@ proto/logs/
 # wrangler 本地缓存（含 Cloudflare 账户 ID，绝不提交）
 .wrangler/
 
+# 内部开发记录（迭代过程、审查报告、交接文档），不随源码公开
+/docs-internal/
+
 # 本地工作区与工具缓存
 .workbuddy/
 .claude/
