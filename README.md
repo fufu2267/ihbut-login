@@ -30,9 +30,11 @@
 
 ## 安装
 
-下载 `iHBUT Login_x.y.z_x64-setup.exe`，双击安装。装在当前用户目录，**不需要管理员权限**。
+从 [Releases](https://github.com/fufu2267/ihbut-login/releases) 下载最新的 `ihbut-login_x.y.z_x64-setup.msi`，双击安装。装在当前用户目录，**不需要管理员权限**。
 
 安装包未做代码签名，SmartScreen 可能提示"未知发布者"，点「更多信息 → 仍要运行」。
+
+> 0.8.46 及更早版本发布的是 NSIS `.exe` 安装包；0.8.47 起改为 perUser MSI，杀软误报从 11 家降到 1 家，卸载时也会一并清理计划任务与开机启动项。
 
 ## 使用
 
@@ -82,8 +84,8 @@ https://ihbut-update.pages.dev/version.json
 
 ```json
 {
-  "version": "0.8.13",
-  "url": "https://你的地址/ihbut-login-0.8.13-x64-setup.exe",
+  "version": "0.8.52",
+  "url": "https://你的地址/ihbut-login-0.8.52-x64-setup.msi",
   "notes": "这一版改了什么",
   "sha256": "安装包的 SHA-256（必填，64 位十六进制）"
 }
