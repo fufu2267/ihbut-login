@@ -1,6 +1,6 @@
 [package]
 name = "ihbut-login"
-version = "0.8.52"
+version = "1.0.0"
 description = "湖北工业大学校园网自动认证客户端"
 authors = ["iHBUT"]
 license = "GPL-3.0"

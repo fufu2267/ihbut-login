@@ -1,6 +1,6 @@
 {
-  "version": "0.8.52",
-  "url": "https://ihbut-update.pages.dev/ihbut-login-0.8.52-x64-setup.msi",
-  "notes": "在线时点「登录」不再被 4 秒节流误拦；保存设置不再阻塞登录/注销\n卸载时自动清理计划任务与开机启动项，账号配置与密码保留\n构建与安全回归加固；更新安装流程与 0.8.51 一致",
-  "sha256": "c9ca629e52e3da6a91b5a3aebe1c0cd59aec4874682b296caae7624e01ffd08d"
+  "version": "1.0.0",
+  "url": "https://ihbut-update.pages.dev/ihbut-login-1.0.0-x64-setup.msi",
+  "notes": "1.0 正式版：整合 0.8.52 的稳定性修复（在线节流、设置锁、卸载清自启）\n日志界面保持简洁/丰富切换；更新安装流程与 0.8.52 一致",
+  "sha256": "600a3ad2b47098eea7e3d036ad88c870bb4036783c1d6e13a0c84341a8bbff4d"
 }

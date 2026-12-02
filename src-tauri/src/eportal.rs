@@ -1359,12 +1359,20 @@ pub enum ProbeOutcome {
 /// 只用来否决"自建 queryString"：连不上就说明链路本身不通，这时候把本机 IP
 /// 拼成参数去登录没有任何意义，应该退回"网络未就绪"让上层去连无线。
 /// 域名形式不做判断，保持原有行为。
+/// 只对 IP 字面量生成 TCP 探测目标；域名保持“可达”的旧行为，交给上层 HTTP 判断。
+fn portal_probe_addr(host: &str) -> Option<std::net::SocketAddr> {
+    use std::net::{IpAddr, SocketAddr};
+    host.parse::<IpAddr>()
+        .ok()
+        .map(|ip| SocketAddr::new(ip, 80))
+}
+
 pub(crate) fn portal_tcp_reachable(host: &str) -> bool {
-    use std::net::{IpAddr, SocketAddr, TcpStream};
-    let Ok(ip) = host.parse::<IpAddr>() else {
+    use std::net::TcpStream;
+    let Some(addr) = portal_probe_addr(host) else {
         return true;
     };
-    TcpStream::connect_timeout(&SocketAddr::new(ip, 80), Duration::from_millis(900)).is_ok()
+    TcpStream::connect_timeout(&addr, Duration::from_millis(900)).is_ok()
 }
 
 /// 按跳转目标判断结论。
@@ -1908,6 +1916,15 @@ mod tests {
     }
 
     #[test]
+    fn portal_probe_only_connects_ip_literals() {
+        // 只有 IP 字面量才生成 TCP 目标；域名维持“可达”，交给上层 HTTP 判断
+        let ip = portal_probe_addr("192.0.2.1").expect("IP 字面量应有探测目标");
+        assert_eq!(ip.port(), 80);
+        assert!(portal_probe_addr("portal.example.edu.cn").is_none());
+    }
+
+    #[test]
+    #[ignore = "依赖真实网络：校园网透明代理会把任意 80 端口连接判为可达"]
     fn unreachable_portal_blocks_synthesized_query_string() {
         // 手动断开无线后网卡仍留着旧 IP；这种地址必须判为"连不上"，
         // 否则会把"没网"误判成"未认证"，跳过连无线直接去登录。
