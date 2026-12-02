@@ -1,0 +1,5 @@
+# 样本 1（2026-11-12 16:42 本机实测抓取）
+wlanuserip=10.0.0.101&wlanacname=logic&nasip=10.253.0.17&wlanparameter=02-00-00-00-00-01&url=http://connectivitycheck.gstatic.com/generate_204&userlocation=ethtrunk/3:3946.0
+
+# 样本 2（用户提供的登录页，IP 不同、MAC 相同，url 指向登录后跳转页）
+wlanuserip=10.0.0.102&wlanacname=logic&nasip=10.253.0.17&wlanparameter=02-00-00-00-00-01&url=http://202.114.190.75/login&userlocation=ethtrunk/3:3946.0

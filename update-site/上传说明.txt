@@ -1,0 +1,67 @@
+上传步骤（Cloudflare Pages，免费）
+
+一、进项目
+1. 打开 https://dash.cloudflare.com → 「Workers 和 Pages」
+2. 找到已有的 ihbut-update 项目（没有就新建：创建 → Pages → 上传资产，不要连 Git）
+3. 进入项目 → 「创建新部署」→ 把本目录里的 version.json 和安装包一起拖进去
+4. 部署完成后，项目域名就是 https://ihbut-update.pages.dev
+
+二、version.json 必填字段
+{
+  "version": "0.8.13",                       ← 新版本号，必须比老版本大
+  "url": "https://ihbut-update.pages.dev/ihbut-login-0.8.13-x64-setup.exe",
+  "notes": "这一版改了什么",                  ← 会显示在更新确认框里
+  "sha256": "安装包的 SHA-256"               ← 必填，0.8.1 起强制校验；安装包及重定向须 HTTPS
+}
+
+算 sha256（Windows 自带）：
+  certutil -hashfile "ihbut-login-0.8.13-x64-setup.exe" SHA256
+把输出的那一串去掉空格、转小写填进去即可。
+
+三、命令行部署（可选）
+  wrangler pages deploy . --project-name ihbut-update --branch main
+前提是本机已 `wrangler login`，或设置了 CLOUDFLARE_API_TOKEN 环境变量；
+两者都没有时 wrangler 会直接报「non-interactive environment」。
+
+三、验证
+- 浏览器打开 https://ihbut-update.pages.dev/version.json 应看到纯 JSON
+- 装一份旧版程序，启动后 2.5 秒顶栏出现「有新版本」，点一下走完下载 + 安装 + 重启
+
+四、自定义域名（可选，pages.dev 在大陆不稳定）
+- 项目 → 设置 → 自定义域 → 添加你自己的域名（如 dl.example.com）
+- 加完要确认页面显示「Active」；返回 530 说明还没绑好，此时备用源无效
+
+签名更新准备（本次未启用，尚缺发布者可信公钥）
+- HTTPS + SHA256 只能校验传输与文件一致性，无法抵御更新站点同时替换清单和安装包。
+- 客户端构建环境设置 IHBUT_UPDATE_PUBLIC_KEY_HEX（Ed25519 原始 32 字节公钥，64 位十六进制）；公钥必须由发布者通过独立可信渠道核实，不能从更新源动态信任。
+- 未设置时保留现有更新并在构建输出、更新确认框明确提示未启用验签；设置后缺签、错签、公钥无效一律停止更新，不回退。
+- 私钥由发布者在受保护的离线/发布环境管理，只允许加密 PKCS#8；不要将私钥、口令或密钥备份放进本目录或版本库。本工具不生成密钥。
+- 发布环境注入 IHBUT_SIGNING_PASSPHRASE（不要写进命令行或日志）及同一 IHBUT_UPDATE_PUBLIC_KEY_HEX，然后执行：
+  node sign-manifest.cjs version.json 安装包路径 加密私钥路径
+- 工具核对实际包 SHA256 和公私钥匹配，再签名 version.json 原始字节，生成 version.json.sig（128 位十六进制签名）。签名后不可重排 JSON、改换行或重新编码。
+- 同一部署原子上传 version.json、version.json.sig 和对应安装包。只上传这三类公开文件，不上传签名工具或密钥。
+- 先部署有效签名，再分发固定了公钥的客户端；旧客户端仍读原 JSON。首次信任引导需独立核实安装包，旧 HTTPS 更新通道不能自行建立独立信任。
+- 公钥轮换需先由旧密钥签署携带新公钥的客户端更新，再切换服务端签名；不得直接删除旧密钥或先换服务端。
+- 清单签名不等于 Windows Authenticode 代码签名，也不能让既有旧客户端自动具备验签能力。
+
+五、发布新版本的固定动作
+1. 把新安装包改成 ihbut-login-<版本>-x64-setup.exe
+2. certutil 算 sha256，更新 version.json 的 version / url / sha256 / notes
+3. 两个文件一起上传部署
+4. 旧安装包可以留在项目里，也可以删（已发布出去的旧版可能还在引用旧文件名）
+
+六、非交互式部署（CI 或脚本化发布）
+先在本机配置两个环境变量，值从 Cloudflare 后台自行获取，不要提交进版本库：
+  CLOUDFLARE_API_TOKEN   —— API 令牌，权限限定为「Cloudflare Pages: 编辑」
+  CLOUDFLARE_ACCOUNT_ID  —— 账户 ID，位于 Workers 和 Pages 概览页右侧
+
+部署命令（在仓库根目录执行）：
+  npx wrangler@latest pages deploy update-site --project-name ihbut-update --branch main
+
+若不想使用环境变量，也可以先 `npx wrangler login` 走浏览器授权，之后同样用上面这条命令。
+
+注意：
+- 令牌等同于密码，不要写进版本库、README、安装包或命令历史。
+- 建议把令牌保存在仓库之外的文件里（例如 `~/.ihbut-cf-token`），用 `$(cat ...)` 注入，避免明文出现在进程列表。
+- 令牌泄露后立即在后台吊销重建，不要尝试修改已有令牌。
+- `.wrangler/` 是 wrangler 的本地缓存，可能含账户 ID，已在 .gitignore 中排除。

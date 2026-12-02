@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>iHBUT Login</title>
+<!-- MiSans 按 Unicode 范围分片，只加载页面实际用到的分片 -->
+<link rel="stylesheet" href="fonts/MiSans-Regular.min.css" />
+<link rel="stylesheet" href="fonts/MiSans-Semibold.min.css" />
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 顶栏 -->
+  <div class="topbar">
+    <div class="logo">HB</div>
+    <div class="title-wrap">
+      <div class="title">iHBUT Login<span class="ver clickable" id="ver" title="点击检查更新"></span></div>
+      <div class="subtitle">湖北工业大学 · 校园网自动认证</div>
+    </div>
+    <div class="spacer"></div>
+    <!-- 检查到新版本才显示，平时不存在 -->
+    <button class="update-pill" id="btnUpdate" type="button" hidden>
+      <span class="up-dot"></span>有新版本 <b id="updateVer"></b>
+    </button>
+    <div class="badge" id="badge">
+      <span class="dot"></span><span id="badgeText">未登录</span>
+    </div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="main">
+
+    <!-- 左：操作区 -->
+    <div class="col">
+
+      <!-- 首次使用引导：未配置时替代状态卡，配置完整后隐藏 -->
+      <div class="card guide" id="guideCard" hidden>
+        <div class="guide-head">
+          <span class="guide-title">第一次使用，三步搞定</span>
+          <button class="link-btn" id="btn-portal-guide" type="button">打开认证页</button>
+        </div>
+        <ol class="guide-steps">
+          <li id="gs1" class="todo">
+            <span class="dot">1</span>
+            <div class="txt"><b>连上校园网</b><small id="gs1Hint">正在检查网络…</small></div>
+          </li>
+          <li id="gs2" class="todo">
+            <span class="dot">2</span>
+            <div class="txt"><b>填写学号和密码</b><small>运营商选错会认证失败</small></div>
+          </li>
+          <li id="gs3" class="todo">
+            <span class="dot">3</span>
+            <div class="txt"><b>点「登录」</b><small>成功后把下面的「开机自动登录」打开</small></div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 状态 -->
+      <div class="card" id="statusCard">
+        <div class="status-row">
+          <div class="status-left">
+            <div class="status-main">
+              <span class="pulse off" id="pulse"></span>
+              <span id="statusText">未登录</span>
+            </div>
+            <div class="status-desc" id="msg">正在读取状态…</div>
+          </div>
+          <button class="link-btn" id="btn-portal" type="button">打开认证页</button>
+        </div>
+      </div>
+
+      <!-- 账号 -->
+      <div class="card">
+        <div class="field">
+          <label class="label" for="user">学号</label>
+          <input id="user" class="inp" type="text" placeholder="请输入学号" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="label" for="pwd">密码</label>
+          <div class="input-row">
+            <input id="pwd" class="inp" type="password" placeholder="请输入密码" spellcheck="false" autocomplete="off" />
+            <button class="eye" id="btn-eye" type="button">显示</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设置：改完即存，不需要额外按钮 -->
+      <div class="card">
+        <div class="settings-grid">
+          <div class="field">
+            <label class="label" for="op">运营商</label>
+            <select id="op">
+              <option value="YD">移动</option>
+              <option value="DX">电信</option>
+              <option value="LT">联通</option>
+              <option value="default">校园网</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="auto">开机自动登录</label>
+            <label class="switch-row" id="autoRow">
+              <input type="checkbox" id="auto" />
+              <span class="switch" id="autoSwitch"></span>
+              <span class="switch-text">登录成功后自动退出</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主操作：注销在左，登录在右占更大面积 -->
+      <div class="actions">
+        <button class="btn btn-danger-ghost" id="btn-logout">注销</button>
+        <button class="btn btn-primary" id="btn-login">登录</button>
+      </div>
+
+    </div>
+
+    <!-- 右：运行记录 -->
+    <div class="col col-right">
+      <div class="card log-card">
+        <div class="log-head">
+          <div class="card-title">运行记录</div>
+          <button class="log-mode" id="logMode" type="button"></button>
+        </div>
+        <div class="log-body" id="logs"></div>
+        <div class="log-foot">
+          <button class="btn-mini" id="btn-more" hidden>加载更早</button>
+          <button class="btn-mini" id="btn-copy" title="复制完整日志（含调试信息）">复制</button>
+          <button class="btn-mini" id="btn-folder">打开目录</button>
+          <button class="btn-mini" id="btn-clear">清空</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<span id="logpath" hidden></span>
+
+<!-- 更新确认 / 进度：只有用户点「有新版本」才出现 -->
+<div class="mask2" id="updMask" hidden>
+  <div class="pnote">
+    <div class="pnote-band"></div>
+    <div class="pnote-head">
+      <div class="pnote-ico">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>
+        </svg>
+      </div>
+      <div class="pnote-titles">
+        <div class="pnote-title">发现新版本 <b id="updVer"></b></div>
+        <div class="pnote-sub">建议现在更新，约一分钟；配置和密码都会保留</div>
+      </div>
+      <button class="pnote-x" id="updX" type="button" aria-label="关闭">&#10005;</button>
+    </div>
+    <div class="pnote-body">
+      <div class="pnote-lead" id="updNotes">包含性能与稳定性改进。</div>
+      <div class="upd-bar" id="updBar"><i id="updFill"></i></div>
+      <div class="upd-stat" id="updStat">配置和密码都会保留，不需要卸载。</div>
+    </div>
+    <div class="pnote-foot">
+      <div class="upd-foot-left">
+        <span class="pnote-hint">安装期间请勿关机</span>
+        <button class="upd-manual" id="updManual" type="button" hidden>手动下载安装包</button>
+      </div>
+      <button class="btn btn-ghost" id="updLater" type="button">稍后</button>
+      <button class="btn btn-primary" id="updGo" type="button">立即更新</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>iHBUT Login</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --line: #e4e6ea;
+    --text: #1c1f23;
+    --muted: #848b94;
+    --hint: #a6adb6;
+    --accent: #b4683c;
+    --accent-soft: #faf1ea;
+    --ok: #1f8a52;
+    --ok-soft: #eaf6ef;
+    --err: #c0392b;
+    --err-soft: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-y: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    min-height: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 38px; height: 38px; border-radius: 11px; background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 15px; font-weight: 500; letter-spacing: .5px; flex-shrink: 0;
+  }
+  h1 { font-size: 15px; font-weight: 500; margin: 0; }
+  .sub { font-size: 12px; color: var(--muted); margin: 0; }
+  .badge { padding: 4px 11px; border-radius: 999px; font-size: 12px; background: #eceef1; color: var(--muted); }
+  .badge.on { background: var(--ok-soft); color: var(--ok); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+
+  /* 状态卡：只报在线与否，不展示任何账号细节 */
+  .status-body { display: flex; align-items: center; gap: 9px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+  .status-text { font-size: 14px; font-weight: 500; }
+  .status-sub { font-size: 12px; color: var(--hint); }
+  .empty { color: var(--hint); font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  input, select {
+    height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 13px; font-family: inherit; color: var(--text); background: #fff; outline: none;
+    transition: border-color .15s; width: 100%;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  input::placeholder { color: var(--hint); }
+
+  .pwd-wrap { position: relative; display: flex; }
+  .pwd-wrap input { padding-right: 46px; }
+  .eye {
+    position: absolute; right: 4px; top: 4px; height: 28px; width: 38px;
+    border: none; background: transparent; color: var(--muted); font-size: 12px;
+    font-family: inherit; cursor: pointer; border-radius: 6px; padding: 0;
+  }
+  .eye:hover { background: #f0f1f3; }
+
+  .row { display: flex; gap: 9px; margin-top: 14px; flex-wrap: wrap; }
+  button {
+    height: 36px; padding: 0 17px; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--text); font-size: 13px; font-family: inherit;
+    cursor: pointer; transition: background .15s, border-color .15s, opacity .15s;
+  }
+  button:hover { background: #fafbfc; border-color: #d4d7dc; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #a35c33; border-color: #a35c33; }
+  button.danger { background: var(--err-soft); border-color: #f0b8b2; color: var(--err); }
+  button.ghost { color: var(--muted); }
+  button.sm { height: 26px; padding: 0 10px; font-size: 12px; }
+
+  details { margin: 0; }
+  summary {
+    cursor: pointer; font-size: 12px; color: var(--muted); list-style: none;
+    display: flex; align-items: center; gap: 6px; user-select: none; outline: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "›"; font-size: 15px; transition: transform .15s; display: inline-block; }
+  details[open] summary::before { transform: rotate(90deg); }
+  .adv { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .toggle { display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; align-self: end; height: 36px; }
+  .toggle input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+  .note { font-size: 12px; color: var(--hint); margin: 8px 0 0; }
+
+  .section-title {
+    font-size: 12px; color: var(--hint); margin: 0 0 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .section-title .tools { display: flex; gap: 6px; }
+  .log-box {
+    background: #fbfbfc; border: 1px solid var(--line); border-radius: 8px;
+    padding: 9px 12px; min-height: 150px; max-height: 300px; overflow-y: auto;
+    font-family: Consolas, "Courier New", monospace; font-size: 11.5px;
+    color: #4f565e; white-space: pre-wrap; word-break: break-all; line-height: 1.55;
+  }
+  .log-box:empty::after { content: "暂无记录"; color: var(--hint); }
+  .log-path { font-size: 11px; color: var(--hint); margin: 8px 0 0; word-break: break-all; }
+
+  .msg { font-size: 12px; min-height: 18px; color: var(--muted); margin: 10px 0 0; white-space: pre-wrap; }
+  .msg.err { color: var(--err); }
+  .msg.ok { color: var(--ok); }
+  .msg.warn { color: var(--accent); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">HB</div>
+      <div>
+        <h1>iHBUT Login</h1>
+        <p class="sub">湖北工业大学 · 校园网自动认证</p>
+      </div>
+    </div>
+    <span class="badge" id="badge">未登录</span>
+  </header>
+
+  <section class="card">
+    <div id="online-empty" class="empty">未登录</div>
+    <div id="online-body" class="status-body hidden">
+      <span class="dot"></span>
+      <span class="status-text">已连接</span>
+      <span class="status-sub">校园网认证正常</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="user">学号</label>
+        <input id="user" placeholder="请输入学号" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="pwd">密码</label>
+        <div class="pwd-wrap">
+          <input id="pwd" type="text" placeholder="请输入密码" autocomplete="off" spellcheck="false" />
+          <button type="button" class="eye" id="btn-eye">隐藏</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" id="btn-login">登录</button>
+      <button id="btn-logout">注销</button>
+      <button class="ghost" id="btn-portal">打开认证页</button>
+      <button class="ghost" id="btn-refresh" style="margin-left:auto">刷新</button>
+    </div>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section class="card">
+    <details id="adv">
+      <summary>高级设置</summary>
+      <div class="adv">
+        <div class="field">
+          <label for="op">运营商</label>
+          <select id="op">
+            <option value="YD">移动</option>
+            <option value="DX">电信</option>
+            <option value="LT">联通</option>
+            <option value="default">校园网</option>
+          </select>
+        </div>
+        <label class="toggle"><input type="checkbox" id="auto" /> 开机自动登录</label>
+      </div>
+      <p class="note">开启后，开机时静默登录一次，成功后进程立即退出，不常驻内存。</p>
+      <div class="row" style="margin-top:10px">
+        <button class="sm" id="btn-save">保存设置</button>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="section-title">
+      <span>运行记录</span>
+      <span class="tools">
+        <button class="ghost sm" id="btn-reload">刷新</button>
+        <button class="ghost sm" id="btn-copy">复制</button>
+        <button class="ghost sm" id="btn-folder">打开目录</button>
+        <button class="ghost sm" id="btn-clear">清空</button>
+      </span>
+    </div>
+    <div class="log-box" id="logs"></div>
+    <p class="log-path" id="logpath"></p>
+  </section>
+</div>
+
+<script>
+const { invoke } = window.__TAURI__.core;
+const $ = (id) => document.getElementById(id);
+const el = {
+  badge: $("badge"), empty: $("online-empty"), body: $("online-body"),
+  user: $("user"), pwd: $("pwd"), eye: $("btn-eye"), op: $("op"), auto: $("auto"),
+  login: $("btn-login"), logout: $("btn-logout"), portal: $("btn-portal"),
+  refresh: $("btn-refresh"), save: $("btn-save"),
+  reload: $("btn-reload"), copy: $("btn-copy"), folder: $("btn-folder"), clear: $("btn-clear"),
+  msg: $("msg"), logs: $("logs"), logpath: $("logpath"),
+};
+
+let busy = false;
+let logoutArm = false;
+let logoutTimer = null;
+
+function setMsg(text, kind) {
+  el.msg.textContent = text || "";
+  el.msg.className = "msg" + (kind ? " " + kind : "");
+}
+
+function setBusy(on) {
+  busy = on;
+  [el.login, el.logout, el.portal, el.refresh, el.save].forEach(b => b.disabled = on);
+}
+
+function renderLogs(lines) {
+  if (!Array.isArray(lines)) return;
+  el.logs.textContent = lines.join("\n");
+  el.logs.scrollTop = el.logs.scrollHeight;
+}
+
+function render(state) {
+  if (!state) return;
+
+  // 状态只说「在线 / 未登录」，不展示姓名、IP、套餐之类的账号细节
+  if (state.online) {
+    el.badge.textContent = "在线";
+    el.badge.className = "badge on";
+    el.empty.classList.add("hidden");
+    el.body.classList.remove("hidden");
+  } else {
+    el.badge.textContent = "未登录";
+    el.badge.className = "badge";
+    el.body.classList.add("hidden");
+    el.empty.classList.remove("hidden");
+    el.empty.textContent = state.lastMessage || "未登录";
+  }
+
+  if (state.username) el.user.value = state.username;
+  el.op.value = state.operator || "YD";
+  el.auto.checked = !!state.autoStart;
+
+  renderLogs(state.logs);
+  if (state.logPath) el.logpath.textContent = "日志文件：" + state.logPath;
+}
+
+async function call(fn, args, okText) {
+  if (busy) return;
+  setBusy(true);
+  setMsg("处理中…");
+  try {
+    const state = await invoke(fn, args || {});
+    render(state);
+    if (okText) setMsg(okText, "ok");
+  } catch (e) {
+    const text = typeof e === "string" ? e : (e && e.message) || String(e);
+    setMsg(text, "err");
+  } finally {
+    setBusy(false);
+  }
+}
+
+// 密码框直接填入已保存的密码，点「显示」切换明文/圆点
+el.eye.onclick = () => {
+  const hidden = el.pwd.type === "password";
+  el.pwd.type = hidden ? "text" : "password";
+  el.eye.textContent = hidden ? "隐藏" : "显示";
+};
+
+el.login.onclick = () => {
+  const username = el.user.value.trim();
+  const password = el.pwd.value;
+  if (!username) return setMsg("请填写学号", "err");
+  if (!password) return setMsg("请填写密码", "err");
+  call("login", { username, password }, "登录成功");
+};
+
+el.logout.onclick = () => {
+  if (!logoutArm) {
+    logoutArm = true;
+    el.logout.textContent = "确认注销？";
+    el.logout.classList.add("danger");
+    setMsg("注销会断开当前网络，再点一次确认", "warn");
+    clearTimeout(logoutTimer);
+    logoutTimer = setTimeout(() => {
+      logoutArm = false;
+      el.logout.textContent = "注销";
+      el.logout.classList.remove("danger");
+      setMsg("");
+    }, 6000);
+    return;
+  }
+  clearTimeout(logoutTimer);
+  logoutArm = false;
+  el.logout.textContent = "注销";
+  el.logout.classList.remove("danger");
+  call("logout", {}, "已注销");
+};
+
+el.portal.onclick = () => call("open_portal", {}, "已打开认证页");
+el.refresh.onclick = () => call("refresh_state", {}, "");
+el.save.onclick = () => call("set_settings", {
+  username: el.user.value.trim(),
+  operator: el.op.value,
+  autoStart: el.auto.checked,
+}, "设置已保存，开机后将自动登录一次");
+
+el.reload.onclick = async () => {
+  try { renderLogs(await invoke("read_logs")); setMsg("日志已刷新", "ok"); }
+  catch (e) { setMsg("读取日志失败：" + e, "err"); }
+};
+
+el.copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el.logs.textContent || "");
+    setMsg("日志已复制到剪贴板", "ok");
+  } catch (_) {
+    setMsg("复制失败，请手动选中复制", "err");
+  }
+};
+
+el.folder.onclick = async () => {
+  try { await invoke("open_log_dir"); } catch (e) { setMsg("打开目录失败：" + e, "err"); }
+};
+
+el.clear.onclick = async () => {
+  try {
+    await invoke("clear_logs");
+    renderLogs(await invoke("read_logs"));
+    setMsg("日志已清空", "ok");
+  } catch (e) { setMsg("清空失败：" + e, "err"); }
+};
+
+(async () => {
+  try {
+    const state = await invoke("get_app_state");
+    render(state);
+
+    // 把已保存的密码填进输入框
+    const saved = await invoke("get_saved_password");
+    if (saved) el.pwd.value = saved;
+
+    if (state.online) setMsg("当前在线", "ok");
+  } catch (e) {
+    setMsg("初始化失败：" + e, "err");
+  }
+})();
+
+setInterval(async () => {
+  if (busy) return;
+  try { render(await invoke("refresh_state")); } catch (_) {}
+}, 30000);
+</script>
+</body>
+</html>
