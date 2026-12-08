@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞（不要公开提交）
+    url: https://github.com/fufu2267/ihbut-login/security/advisories/new
+    about: 凭据处理、更新链等安全问题请走私密报告渠道，详见 SECURITY.md
