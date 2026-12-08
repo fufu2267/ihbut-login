@@ -1,0 +1,52 @@
+[package]
+name = "ihbut-login"
+version = "1.0.6"
+description = "湖北工业大学校园网自动认证客户端"
+authors = ["iHBUT"]
+license = "GPL-3.0"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "ihbut_login_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "ihbut-login"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+num-bigint = "0.4"
+sha2 = "0.10"
+ring = "0.17"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+winreg = "0.52"
+notify-rust = "4"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_Networking_WinSock",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
