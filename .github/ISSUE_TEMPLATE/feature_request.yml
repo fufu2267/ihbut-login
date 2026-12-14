@@ -1,0 +1,42 @@
+name: 功能建议
+description: 希望增加或改进的功能
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题
+      description: 先说场景和痛点，再说方案。避免只写「加个 XX 功能」
+      placeholder: 例如：周末回家用热点时，程序还在反复尝试连 iHBUT，日志一直刷失败。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望的实现方式
+      description: 有具体想法就写，没有也可以只说需求
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 认证协议（换学校 / 换门户版本）
+        - 开机与自启
+        - 界面与日志
+        - 更新与分发
+        - 构建与测试
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 已搜索过现有 Issue，没有重复
+          required: true
