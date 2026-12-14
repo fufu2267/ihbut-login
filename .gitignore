@@ -1,0 +1,60 @@
+# 构建产物
+/src-tauri/target/
+/ui/dist/
+/ui/node_modules/
+/ui/src-tauri/target/
+*.pdb
+
+# 安装包（每个 3MB，走 Releases 而不是仓库）
+/iHBUT Login_*.exe
+*.msi
+
+# 过程产物：效果图截图与临时渲染页
+/snapshots/
+/ui/_*.html
+/ui/_*.py
+/.preview/
+/.update-test/
+
+# 本机配置与凭据（含加密后的密码，绝不提交）
+proto/.cred
+proto/.qs_cache
+proto/config.json
+proto/logs/
+*.log
+
+# wrangler 本地缓存（含 Cloudflare 账户 ID，绝不提交）
+.wrangler/
+
+
+# 本地工作区与工具缓存
+.workbuddy/
+.claude/
+.tmp/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+# 更新源目录（含安装包，走 Cloudflare 上传，不进仓库）
+/update-site/*.exe
+
+# 交付产物（安装包/压缩包，走分发渠道，不进仓库）
+/dist/
+
+# M1 观测器构建产物
+/tools/m1probe/target/
+/tools/m1probe/build/
+
+# 本地实验产物：各打包格式的对照样本（纯测试用，约 50MB）
+/exp-*/
+
+# 散落在仓库根目录的安装包
+/ihbut-login-*.exe
+/ihbut-login-*.msi
+
+# WiX 编译中间库
+*.wixpdb
+/preview/
